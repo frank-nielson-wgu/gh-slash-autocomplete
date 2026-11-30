@@ -60,11 +60,18 @@ const cases = [
   { comments: ['/q the thing now'], expected: { q: ['the'] } },
   { comments: ['/q --full update'], expected: { q: ['--full'] } },
 
-  // A word may carry a value.
-  { comments: ['/q --limit=5'], expected: { q: ['--limit=5'] } },
-  { comments: ['/q update --limit=5'], expected: { q: ['update', '--limit=5'] } },
-  { comments: ['/q --limit=5 -h'], expected: { q: ['--limit=5', '-h'] } },
-  { comments: ['/q --ratio=1.5'], expected: { q: ['--ratio=1.5'] } },
+  // A word may carry a value; only the argument up to and including the "=" is saved.
+  { comments: ['/q --limit=5'], expected: { q: ['--limit='] } },
+  { comments: ['/q update --limit=5'], expected: { q: ['update', '--limit='] } },
+  { comments: ['/q --limit=5 -h'], expected: { q: ['--limit=', '-h'] } },
+  { comments: ['/q --ratio=1.5'], expected: { q: ['--ratio='] } },
+  { comments: ['/q --limit=5', '/q --limit=3'], expected: { q: ['--limit='] } },
+  { comments: ['/q --limit=frank'], expected: { q: ['--limit='] } },
+  { comments: ['/q --limit="something I have"'], expected: { q: ['--limit='] } },
+  { comments: ["/q --limit='something I have' -h"], expected: { q: ['--limit=', '-h'] } },
+  { comments: ['/q update --limit="a b" --name="c d"'], expected: { q: ['update', '--limit=', '--name='] } },
+  { comments: ['/q --limit="unclosed'], expected: { q: [] } },
+  { comments: ['/q --limit=5', '/q --limit=frank'], expected: { q: ['--limit='] } },
   { comments: ['/q update limit=5'], expected: { q: ['update'] } },
   { comments: ['/q --limit='], expected: { q: [] } },
   { comments: ['/q ='], expected: { q: [] } },

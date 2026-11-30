@@ -12,8 +12,9 @@
   // A comment that is nothing but a command and words, e.g. "/q review --full -h": someone
   // running the command. The first word is an argument, and so is any later one led with "-" or
   // "--"; a later bare word could just be text being typed, so "/q review today" gives only "review".
-  // A word may carry a value, e.g. "--limit=5".
-  const WHOLE_COMMENT_COMMAND = /^\/([a-z][\w-]*)((?:[ \t]+[\w-]+(?:=[\w.-]+)?)*)$/i;
+  // A word may carry a value, e.g. "--limit=5" or --limit="two words"; only "--limit=" is kept.
+  const WORD = String.raw`[\w-]+(?:=(?:"[^"\n]*"|'[^'\n]*'|[\w.-]+))?`;
+  const WHOLE_COMMENT_COMMAND = new RegExp(String.raw`^\/([a-z][\w-]*)((?:[ \t]+${WORD})*)$`, 'i');
   // A comment that merely opens with a command, e.g. "/update-baseline please, thanks". What
   // follows is ordinary prose there, so only the command is taken.
   const LEADING_COMMAND = /^\/([a-z][\w-]*)(?=\s|$)/i;
@@ -86,15 +87,18 @@
     const note = (name, args = []) => {
       if (BUILT_IN.has(name.toLowerCase())) return;
       if (!found.has(name)) found.set(name, new Set());
-      for (const argument of args) {
-        if (NEVER_SCANNED.has(`${name} ${argument.split('=')[0]}`.toLowerCase())) continue;
-        found.get(name).add(argument);
+      for (const word of args) {
+        // The value after "=" is the user's to pass in, so it is dropped and the "=" kept: "--limit=".
+        const [flag, value] = word.split('=');
+        if (NEVER_SCANNED.has(`${name} ${flag}`.toLowerCase())) continue;
+        found.get(name).add(value === undefined ? flag : `${flag}=`);
       }
     };
     for (const body of root.querySelectorAll('.markdown-body')) {
       const whole = WHOLE_COMMENT_COMMAND.exec(body.textContent.trim());
       if (whole) {
-        const words = whole[2].split(/[ \t]+/).filter(Boolean);
+        // Not split on spaces: a quoted value may hold some.
+        const words = whole[2].match(new RegExp(WORD, 'g')) ?? [];
         note(whole[1], words.filter((w, i) => i === 0 || w.startsWith('-')));
         continue;
       }
