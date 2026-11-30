@@ -5,7 +5,9 @@ const NAME_PATTERN = /^[A-Za-z][\w-]*$/;
 // ordinary text begin.)
 // A GitHub user or organization name, optionally followed by "/" and a repository name.
 const OWNER_PATTERN = /^[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\/[\w.-]+)?$/;
-const ARGUMENT_PATTERN = /^[\w-]+(?:=[\w.-]+)?(?: [\w-]+(?:=[\w.-]+)?)*$/;
+// A word may end in "=" with nothing after it, e.g. "--limit=": the value is passed in when used,
+// and that is what the extension saves for an argument it finds with a value.
+const ARGUMENT_PATTERN = /^[\w-]+(?:=[\w.-]*)?(?: [\w-]+(?:=[\w.-]*)?)*$/;
 
 // A name that has been saved, as opposed to one still being typed.
 const isEstablished = (item) => Boolean(item.savedName) && item.savedName.toLowerCase() === item.name.toLowerCase();
