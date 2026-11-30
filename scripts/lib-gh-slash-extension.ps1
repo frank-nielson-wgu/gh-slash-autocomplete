@@ -57,7 +57,7 @@ function Show-Banner {
  ############################
    ########################
 '@ -ForegroundColor DarkGray
-    Write-Host "  GitHub bot slash-command autocomplete`n" -ForegroundColor White
+    Write-Host "  GitHub slash-command autocomplete`n" -ForegroundColor White
 }
 
 function Test-ChromeRunning { [bool](Get-Process -Name chrome -ErrorAction SilentlyContinue) }

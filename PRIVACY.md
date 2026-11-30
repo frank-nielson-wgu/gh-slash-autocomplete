@@ -1,12 +1,12 @@
 # Privacy policy
 
-**GitHub bot slash-command autocomplete** does not collect, transmit, sell or share any data. Everything
+**GitHub slash-command autocomplete** does not collect, transmit, sell or share any data. Everything
 it works with stays in your browser.
 
 ## What the extension reads
 
 On `https://github.com/*` pages it reads the text of rendered comments (`.markdown-body` elements) to
-find bot slash commands, such as `/q review`. It also reads the owner and repository name from the page
+find slash commands, such as `/q review`. It also reads the owner and repository name from the page
 address (for example `acme` and `acme/site` from `github.com/acme/site`).
 
 It looks only for comments that start with a `/` command. It keeps the command name, any one-word

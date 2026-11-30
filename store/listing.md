@@ -4,10 +4,10 @@ Copy-paste text for the Developer Dashboard. Not part of the extension zip.
 
 ## Store listing tab
 
-**Name:** GitHub bot slash-command autocomplete
+**Name:** GitHub slash-command autocomplete
 
 **Summary** (from the manifest `description`; 132 characters max, currently 121):
-Autocomplete for bot slash commands in GitHub comment boxes. Learns commands from the pages you visit. No network access.
+Autocomplete for slash commands in GitHub comment boxes. Learns commands from the pages you visit. No network access.
 
 **Category:** Developer Tools
 
@@ -15,7 +15,7 @@ Autocomplete for bot slash commands in GitHub comment boxes. Learns commands fro
 
 **Description:**
 
-Type `/` in a GitHub comment box and get a menu of the bot slash commands your team uses, such as `/q review` or `/retest`, with the arguments each one accepts.
+Type `/` in a GitHub comment box and get a menu of the slash commands your team uses, such as `/q review` or `/retest`, with the arguments each one accepts.
 
 The extension learns commands as you browse. When a rendered comment on a GitHub page starts with a slash command, the command and its one-word arguments are added to your list. You can also add them by hand.
 
@@ -47,7 +47,7 @@ GitHub is a trademark of GitHub, Inc. This extension is not affiliated with or e
 ## Privacy tab
 
 **Single purpose:**
-Suggest bot slash commands, and their arguments, in GitHub comment boxes.
+Suggest slash commands, and their arguments, in GitHub comment boxes.
 
 **Permission justification: `storage`:**
 Saves the user's list of slash commands, their arguments, and the user's settings on the device so the menu and options page can use them. Nothing is synced or sent anywhere.

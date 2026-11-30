@@ -1,4 +1,4 @@
-GitHub bot slash-command autocomplete - Installation
+GitHub slash-command autocomplete - Installation
 =====================================================
 
 This folder holds the packaged Chrome extension (gh-slash-autocomplete-<version>.crx)
@@ -53,7 +53,7 @@ INSTALL
      a. Open Google Chrome. (The installer already reopened it if it closed it
         for you.)
      b. Go to chrome://extensions
-     c. Find "GitHub bot slash-command autocomplete" and switch it ON.
+     c. Find "GitHub slash-command autocomplete" and switch it ON.
 
    The extension icon is pinned to your toolbar automatically, and the
    extension stays on after Chrome restarts.
@@ -94,7 +94,7 @@ extensions that don't come from the Chrome Web Store.)
 4. Click "Load unpacked", pick the "src" folder (the one that contains
    manifest.json), and click Select Folder.
 
-5. "GitHub bot slash-command autocomplete" now appears in the list, already
+5. "GitHub slash-command autocomplete" now appears in the list, already
    switched on. To keep its icon in the toolbar, click the puzzle-piece
    button in Chrome's toolbar and then the pin next to the extension.
 
